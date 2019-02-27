@@ -1,1 +1,8 @@
-Welcome to the micropython-into-mt7697 wiki!
+**Welcome to the micropython dev wiki!**
+
+### What is MicroPython
+
+### Boards
+
+### Mu Editor
+
