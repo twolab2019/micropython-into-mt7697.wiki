@@ -1,18 +1,20 @@
 # class PWM
 
+Pulse Width Modulation
+
 # Constructors
 
     machine.PWM(pin_no,freq *, duty=0)
 
 # Methods
 
-    deinit()
+    pwm.deinit()
 
-	freq([frequency])
+	pwm.freq([frequency])
 
-	duty([duty cycle])
+	pwm.duty([duty cycle])
 
-	stop()
+	pwm.stop()
 
 # Constants
 

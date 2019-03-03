@@ -4,6 +4,7 @@
 # Hardware API
 
 - **[[I2C (machine module)|I2C API]]**
+- **[[PWM (machine module)|PWM API]]**
 
 # General info
 
