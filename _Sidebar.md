@@ -3,8 +3,10 @@
 
 # Hardware API
 
+- **[[Pin (machine module)|Pin API]]**
 - **[[I2C (machine module)|I2C API]]**
 - **[[PWM (machine module)|PWM API]]**
+- **[[WDT (machine module)|WDT API]]**
 
 # General info
 
