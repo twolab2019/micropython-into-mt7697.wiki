@@ -7,6 +7,9 @@
 - **[[I2C (machine module)|I2C API]]**
 - **[[PWM (machine module)|PWM API]]**
 - **[[WDT (machine module)|WDT API]]**
+- **[[RTC (machine module)|RTC API]]**
+- **[[Timer (machine module)|Timer API]]**
+- **[[ADC (machine module)|ADC API]]**
 
 # General info
 
