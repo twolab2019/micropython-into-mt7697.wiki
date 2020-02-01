@@ -10,10 +10,10 @@
 - **[[RTC (machine module)|RTC API]]**
 - **[[Timer (machine module)|Timer API]]**
 - **[[ADC (machine module)|ADC API]]**
+- **[[SPI (machine module)|SPI API]]**
 
 # General info
 
 # Python Boards and MCUs
 
 # Micropython on Linux/Mac/Windows
-
