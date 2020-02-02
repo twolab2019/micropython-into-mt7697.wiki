@@ -43,7 +43,7 @@ i2c = I2C(scl=Pin(8), sda=Pin(9), freq=400000)
 ```
 I2C.init(scl, sda, *, freq=400000)
 ```
-重新設定I2C設定值，如果採用MT7697的硬體I2C,在重新設定I2C的freq需先使用**I2C.deinit**函式，
+重新設定I2C設定值，如果採用MT7697的硬體I2C,在重新設定I2C的freq需先使用 **I2C.deinit** 函式，
 才可重新設定。
   * scl：是用SCL指定針腳
   * sda：是用SDA指定針腳
@@ -52,15 +52,15 @@ I2C.init(scl, sda, *, freq=400000)
 ```
 I2C.deinit()
 ```
-關閉I2C, 當你需要重新設定MT7697硬體I2C傳送速率時，應先關閉I2C再重新使**I2C.init**函式設定。
+關閉I2C, 當你需要重新設定MT7697硬體I2C傳送速率時，應先關閉I2C再重新使 **I2C.init** 函式設定。
 
 ```
 I2C.scan()
 ```
-掃描0x08到0x77之間所有I2C位址，並列表。當在I2C匯排上發送其位址，設備將SDA拉低則做出回應。
+掃描0x08到0x77之間所有I2C位址，並列表。當在I2C匯流排上發送其位址，設備將SDA拉低則做出回應。
 
 ## Primitive I2C operations
-如果你需要更多的操控I2C匯排操作方式，下列函式將提供給下列方法提實現原始I2C為master使操作，透過
+如果你需要更多的操控I2C匯流排操作方式，下列函式將提供給下列方法提實現原始I2C為master使操作，透過
 函式組合使用進行任何I2C傳送資料。
 ![I2C data transfer](https://user-images.githubusercontent.com/47906513/73561543-2718b280-4494-11ea-808e-109bd750ce99.png)
 這些函式僅在宣告I2C軟體物件可用
@@ -68,24 +68,24 @@ I2C.scan()
 ```
 I2C.start()
 ```
-在I2C匯排上產生一個啟動訊號(SCL為高準位時，SDA轉換為低準位)
+在I2C匯流排上產生一個啟動訊號(SCL為高準位時，SDA轉換為低準位)
 
 ```
 I2C.stop()
 ```
-在I2C匯排上產生一個結束訊號(SCL為高準位時，SDA轉換為高準位)
+在I2C匯流排上產生一個結束訊號(SCL為高準位時，SDA轉換為高準位)
 
 ```
 I2C.readinto(buf, nack=True)
 ```
-從I2C匯排上讀到bytes將存入**buf**, 讀取byte數量為**buf**的長度。接收到除最後一個字節以外的
-所有字節後，將在總線上發送ACK，如果**nack**為**true**，則將發送**NACK**，否則將發送ACK，在
+從I2C匯流排上讀到bytes將存入 **buf** , 讀取byte數量為 **buf** 的長度。接收到除最後一個字節以外的
+所有字節後，將在總線上發送ACK，如果 **nack** 為 **true** ，則將發送 **NACK** ，否則將發送ACK，在
 這種情況下，告知Slave在之後還將要讀取更多字節。
 
 ```
 I2C.write(buf)
 ```
-將**buf**的byte值傳送I2C匯排上，檢查每一個byte之後是否回應ACK，如果收到NACK時則停止**buf**
+將**buf**的byte值傳送I2C匯流排上，檢查每一個byte之後是否回應ACK，如果收到NACK時則停止**buf**
 剩於的bytes傳送，此函式將回應出所接收到ACK次數。
 
 ## Standard bus operations
@@ -94,31 +94,31 @@ I2C.write(buf)
 ```
 I2C.readfrom(addr, nbytes, stop=True)
 ```
-借由指定slave的**addr**讀取**nbytes**。如果**stop**為**True**當傳送資料結束時產生**STOP**
-狀態，讀取返回**nbytes**的資料
+借由指定slave的 **addr** 讀取 **nbytes** 。如果 **stop** 為 **True** 當傳送資料結束時產生 **STOP** 狀態，讀取返回 **nbytes** 的資料
 
 ```
 I2C.readfrom_into(addr, buf, stop=True)
 ```
-借由指定slave的**addr**讀入**buf**，將取得bytes的量將為buf的長度，如果**stop**為**True**
-當傳送資料結束時產生**STOP**狀態
+借由指定slave的 **addr** 讀入 **buf** ，將取得bytes的量將為buf的長度，如果 **stop** 為
+**True** 當傳送資料結束時產生 **STOP** 狀態
 
 ```
 I2C.writeto(addr, buf, stop=True)
 ```
-將**buf**的bytes寫入指定**addr**的Slave。如果**buf**每寫入**1 byte**後收到NACK，則停傳
-送剩下的bytes。該函式將返回已接收到Slave的ACK的數量。當**stop**設定**true**，即使接收到NACK，
-當結束時也會傳輸**Stop**狀態
+將 **buf** 的bytes寫入指定 **addr** 的Slave。如果 **buf** 每寫入 **1 byte** 後收到NACK，
+則停傳送剩下的bytes。該函式將返回已接收到Slave的ACK的數量。當 **stop** 設定 **true** ，即
+使接收到NACK，當結束時也會傳輸 **Stop** 狀態
 
 ```
 I2C.writevto(addr, vector, stop=True)
 ```
-將寫入指定**addr**的Slave的bytes資料放**vector** ，**vector**應具有**tuple** or **list**
-的物件。 當**addr**發送一次之後依序傳送**vector**資料的每個byte資料給指定**addr**的Slave。
-當**vetor**的物件bytes長度為0，這樣狀態不會傳送。
+將寫入指定**addr**的Slave的bytes資料放 **vector** ，**vector** 應具有 **tuple** or
+**list** 的物件。 當 **addr** 發送一次之後依序傳送 **vector** 資料的每個byte資料給指定
+**addr** 的Slave。當 **vetor** 的物件bytes長度為0，這樣狀態不會傳送。
 
-如果**vecotr**物件每寫入**1 byte**後收到NACK，則停傳送剩下的bytes。當**stop**設定**true**
-，即使接收到NACK，當結束時也會傳輸**Stop**狀態, 該函式將返回已接收到Slave的ACK的數量。
+如果 **vecotr** 物件每寫入 **1 byte** 後收到NACK，則停傳送剩下的bytes。當 **stop** 設定
+ **true** ，即使接收到NACK，當結束時也會傳輸 **Stop** 狀態, 該函式將返回已接收到Slave的
+ ACK的數量。
 
 ## Memory operations
 某些I2C元件為記憶元件或是暫存器，可以被讀取與寫入資料。這種情況下，需要有兩種地置分別為I2C address
@@ -140,11 +140,11 @@ I2C.readfrom_mem_into(addr, memaddr, buf, *, addrsize=8)
 ```
 I2C.writeto_mem(addr, memaddr, buf, *, addrsize=8)
 ```
-將**buf**值從**addr**指定Slave寫入**memaddr**內存取器啟始地址，**addrsize**用於指定位址
-單位大小用bits為基本單位。
+將 **buf** 值從 **addr** 指定Slave寫入 **memaddr** 內存取器啟始地址，**addrsize** 用於
+指定位址單位大小用bits為基本單位。
 
 ## Exmaple
-main.py
+main.py 用於硬體設定
 ```Python
 from machine import I2C
 import mpu6050
