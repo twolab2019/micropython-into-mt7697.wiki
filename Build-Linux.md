@@ -109,5 +109,5 @@ python upload.py -c $devices -n da97.bin -t cm4 -f $filePath/$fileName
 使用方式sudo ./updateToChip.sh uart的路徑 檔案路 檔名
 ```
 cd Work/mt76x7-uploader/
-sudo ./updateToChip /dev/ttyUSB0 ~/Work/micropython-into-mt7697/ports/mt7697/GCC/build/
+sudo ./updateToChip /dev/ttyUSB0 ~/Work/micropython-into-mt7697/ports/mt7697/GCC/build/ mt7697.bin
 ```
