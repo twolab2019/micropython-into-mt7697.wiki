@@ -17,4 +17,4 @@
 # Python Boards and MCUs
 
 # How to build Micropython on Linux/Mac/Windows
-- **[[ To build Micropython on Linux]]**
+- **[[ To build Micropython on Linux|Build Linux]]**
