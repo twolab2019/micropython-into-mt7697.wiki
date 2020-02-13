@@ -11,6 +11,7 @@
 - **[[Timer (machine module)|Timer API]]**
 - **[[ADC (machine module)|ADC API]]**
 - **[[SPI (machine module)|SPI API]]**
+- **[[UART (machine module)|UART API]]**
 
 # General info
 
