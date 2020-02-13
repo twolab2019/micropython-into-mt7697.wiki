@@ -1,7 +1,7 @@
 # class UART
 
 UART 英文與中文全名為　**Universal Asynchronous Receiver/Trasnsmitter** / **通用非
-非同步收發傳輸器**　UART是通用異步收發器其包RS232、RS449、RS422和RS485等埠標準規範。
+同步收發傳輸器**　UART是通用異步收發器其包RS232、RS449、RS422和RS485等埠標準規範。
 
 所謂同步，在介面中都依據同一條時脈線路的信號動作如I2C、SPI ，所謂的非同步在資料傳輸線路有自己的
 傳輸步調，不依靠獨立的時脈線路，通常是將時脈信號藏著封包資料，以規律性的每隔一段時間傳輸資訊。
@@ -10,7 +10,7 @@ UART 英文與中文全名為　**Universal Asynchronous Receiver/Trasnsmitter**
 ![UART_timing_diagram svg](https://user-images.githubusercontent.com/47906513/74402732-1424bb80-4e60-11ea-87c1-2da3ffe039a2.png)
 
 位元可以是７、８或９長度。Parity可以設為 **None**，**Ｅven** (0)，**ODD** (1)，Stop可以１或２
-位元。當　**Parity**　=　**None**　，只可以支援8或９數元長度，當 **Parity** 啟動用 **Even**
+位元。當　**Parity** = **None** ，只可以支援8或９數元長度，當 **Parity** 啟動用 **Even**
 或 **ODD** 校驗後，僅支援7或８數元長度。
 
 ## Constructors
@@ -38,8 +38,8 @@ UART.init(baudrate=9600, bits=8, parity=None, stop=1, *, ...)
 - stop：stop的位元數可以為１或２，預設值為１。
 - flow：設為流量控制為RTS/CTS用於RS232用半雙工模式方向切換，MT7697無提供初值為 **false**。
 - timeout：等待第一個字節時間(以毫秒為單位)。
-- rxbuf：指是RX緩衝區字節長度
-- read_buf_len：是讀取緩衝區的字節長度（關閉為0）
+- rxbuf：指是RX緩衝區字節長度。
+- read_buf_len：是讀取緩衝區的字節長度(關閉為0)。
 
 ```
 UART.deinit()
@@ -55,8 +55,8 @@ UART.any()
 ```
 UART.read([nbytes])
 ```
-讀字節, 如果快達到超時，將回傳值為讀入的字節。如果回傳值為 **None** 為超時無讀入任何字節
-- nbytes：最多讀取那麼多字節，否則，讀取盡可能多的數據。
+讀字節, 如果快達到超時，將回傳值為讀入的字節。如果回傳值為 **None** 為超時無讀入任何字節。
+- nbytes：最多讀取那麼多字節，否則讀取盡可能多的數據。
 
 ```
 UART.readchar()
@@ -66,8 +66,8 @@ UART.readchar()
 ```
 UART.readline()
 ```
-讀取字節直到換行字節則立即回傳，如果逾時則將回傳可己讀取到所有字節數資料。逾時回傳值為None，表示
-無讀取到任何值。
+讀取字節直到換行字節則立即回傳，如果逾時則將回傳可己讀取到所有字節數資料。逾時回傳值為None，表示無讀
+取到任何值。
 
 ```
 UART.readinto(buf[, nbytes])
