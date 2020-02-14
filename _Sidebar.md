@@ -16,9 +16,9 @@
 
 # MicroPython libraries
 
-- **[[cmath (Builtin functions)|camth-lib]**
+- **[[cmath (Builtin functions)|camth-lib]]**
 - **[[gc (Builtin functions)|gc-lib]]**
-- **[[math (Builtin functions)|math-lib]**
+- **[[math (Builtin functions)|math-lib]]**
 - **[[sys (Builtin functions)|sys-lib]]**
 - **[[uarray (Builtin functions)|uaray-lib]]**
 - **[[ubinascii (Builtin functions)|ubinascii-lib]]**
