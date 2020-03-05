@@ -41,7 +41,7 @@ vim ~/.profine
 ```
 #set LinkIt_SDK Path
 if [ -d "$HOME/Work/LinkIt_SDK"] ; then
-  export LILINKIT_SDK_PATH="$HOME/Work/LinkIt_SDK"
+  export LINKIT_SDK_PATH="$HOME/Work/LinkIt_SDK"
 fi
 ```
 重新開機讓設置環境重新載入系統。
@@ -52,12 +52,12 @@ cd ~/Work/
 git clone https://github.com/twolab2019/micropython-into-mt7697.git
 
 ```
-進入MicroPython的MT7697資料安夾裡並且進行編譯。
+進入MicroPython的MT7697資料夾裡並且進行編譯。
 ```
-cd micropython-into-mt9697/ports/GCC
+cd micropython-into-mt9697/ports/mt7697/GCC
 make
 ```
-編譯完成之後將產生 `build/` 資料夾裡面有產生３個bin檔。
+編譯完成之後將產生 `build/` 資料夾裡面有產生3個bin檔。
 - **mt7697.bin** : 為MT7697的MicroPython的bin檔
 - **mt7697_bootloader.bin** : 為MT7697的bootloader的bin檔
 - **WIFI_RAM_CODE_MT76X7_in_flash.bin**：為晶片wifi設定bin檔
