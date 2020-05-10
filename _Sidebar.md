@@ -13,6 +13,7 @@
 - **[[ADC (machine module)|ADC API]]**
 - **[[SPI (machine module)|SPI API]]**
 - **[[UART (machine module)|UART API]]**
+- **[[BLE (Peripheral) | BLE API]]
 
 # MicroPython libraries
 
