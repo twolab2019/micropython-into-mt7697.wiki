@@ -14,6 +14,7 @@
 - **[[SPI (machine module)|SPI API]]**
 - **[[UART (machine module)|UART API]]**
 - **[[BLE (Peripheral) | BLE API]]**
+- **[[LinkIt Remote] | LinkIt Remote]]**
 
 # MicroPython libraries
 
